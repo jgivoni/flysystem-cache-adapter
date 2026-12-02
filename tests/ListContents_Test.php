@@ -4,12 +4,11 @@ namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\FileAttributes;
 use League\Flysystem\Visibility;
+use PHPUnit\Framework\Attributes\Test;
 
 class ListContents_Test extends CacheTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function content_list_is_cached(): void
     {
         [...$this->cacheAdapter->listContents('', \true)];

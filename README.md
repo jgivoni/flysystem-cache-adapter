@@ -3,6 +3,8 @@
 ![QA](https://github.com/jgivoni/flysystem-cache-adapter/actions/workflows/ci.yml/badge.svg)
 
 ## Changelog highlights
+- **3.5**
+  - [Support for PHP 8.6](https://github.com/jgivoni/flysystem-cache-adapter/issues/31)
 - **3.4**
   - [Support for PHP 8.5](https://github.com/jgivoni/flysystem-cache-adapter/issues/29)
 - **3.3**

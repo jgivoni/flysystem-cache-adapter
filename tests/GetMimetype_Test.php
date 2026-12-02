@@ -7,13 +7,13 @@ use League\Flysystem\StorageAttributes;
 use League\Flysystem\UnableToRetrieveMetadata;
 use League\Flysystem\Visibility;
 use Psr\Cache\InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class GetMimetype_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function get_mimetype(string $path, StorageAttributes $expectedResult): void
     {
         $actualResult = $this->cacheAdapter->mimeType($path);
@@ -32,9 +32,7 @@ class GetMimetype_Test extends CacheTestCase
         yield 'file is not cached but exists in the filesystem' => ['non-cached-file.txt', new FileAttributes('non-cached-file.txt', mimeType: 'text/plain')];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function file_is_cached_after_checking_filesystem(): void
     {
         $path = 'non-cached-file.txt';
@@ -45,10 +43,8 @@ class GetMimetype_Test extends CacheTestCase
         ]);
     }
 
-    /**
-     * @test
-     * @dataProvider errorDataProvider
-     */
+    #[Test]
+    #[DataProvider('errorDataProvider')]
     public function error(string $path): void
     {
         $this->expectException(UnableToRetrieveMetadata::class);
@@ -67,9 +63,7 @@ class GetMimetype_Test extends CacheTestCase
         yield 'Path is directory (non-cached)' => ['non-cached-directory'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_get(): void
     {
         $path = 'partially-cached-deleted-file';

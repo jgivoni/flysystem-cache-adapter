@@ -8,9 +8,18 @@ RUN chmod +x /usr/local/bin/install-php-extensions && sync
 
 RUN apk add --no-cache bash 
 
+ARG PHP_VERSION
+
 RUN install-php-extensions \
+    mbstring \
     opcache \
-    xdebug \
     @composer-2
+
+# PHP 8.6 needs Xdebug 3.6, which PECL does not offer yet. Build it from the Git tag.
+RUN if [ "${PHP_VERSION}" = "8.6" ]; then \
+        install-php-extensions xdebug/xdebug@3.6.0alpha1; \
+    else \
+        install-php-extensions xdebug; \
+    fi
 
 WORKDIR /app

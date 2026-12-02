@@ -3,13 +3,13 @@
 namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\UnableToDeleteDirectory;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class DeleteDirectory_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function directory_is_not_cached_deleting(string $path): void
     {
         $this->cacheAdapter->deleteDirectory($path);
@@ -29,9 +29,7 @@ class DeleteDirectory_Test extends CacheTestCase
         yield 'non cached directory stays uncached' => ['non-cached-directory'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function nested_files_are_purged_from_cache(): void
     {
         $this->cacheAdapter->deleteDirectory('cached-directory');
@@ -41,9 +39,7 @@ class DeleteDirectory_Test extends CacheTestCase
         ]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_delete(): void
     {
         $path = 'deleted-cached-directory';

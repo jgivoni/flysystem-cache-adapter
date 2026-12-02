@@ -3,13 +3,13 @@
 namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\UnableToDeleteFile;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class Delete_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function file_is_not_cached_deleting(string $path): void
     {
         $this->cacheAdapter->delete($path);
@@ -29,9 +29,7 @@ class Delete_Test extends CacheTestCase
         yield 'non cached file stays uncached' => ['non-cached-file'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_delete(): void
     {
         $path = 'deleted-cached-file';

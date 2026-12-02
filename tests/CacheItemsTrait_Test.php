@@ -8,12 +8,11 @@ use PHPUnit\Framework\TestCase;
 use Psr\Cache\CacheItemInterface;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use PHPUnit\Framework\Attributes\Test;
 
 class CacheItemsTrait_Test extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function return_hit_after_miss(): void
     {
         $adapter = new class {

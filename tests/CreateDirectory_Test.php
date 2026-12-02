@@ -4,13 +4,13 @@ namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\Config;
 use League\Flysystem\DirectoryAttributes;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class CreateDirectory_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function directory_is_cached_after_creating(string $path): void
     {
         $this->cacheAdapter->createDirectory($path, new Config);
