@@ -17,11 +17,11 @@
 - **3.1**
   - [Support for PHP 8.3](https://github.com/jgivoni/flysystem-cache-adapter/issues/6)
 
-## Overwiew
+## Overview
 
 This is the PSR-6 compliant cache adapter for **Flysystem v3** you're looking for!
 The objective is to transparently cache file metadata and thereby improve performance when looking up whether a file exists, 
-checking it's size or modification date etc.
+checking its size or modification date etc.
 It can be easily configured to work with in-memory cache, Redis, Memcached, Doctrine or the filesystem or any of the 
 other [adapters available from Symfony](https://symfony.com/doc/current/components/cache.html#available-cache-adapters).
 
