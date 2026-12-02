@@ -6,13 +6,13 @@ use League\Flysystem\FileAttributes;
 use League\Flysystem\StorageAttributes;
 use League\Flysystem\UnableToSetVisibility;
 use League\Flysystem\Visibility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class SetVisibility_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function set_visibility_ok(string $path, string $visibility, StorageAttributes $expectedStorageAttributes): void
     {
         $this->cacheAdapter->setVisibility($path, $visibility);
@@ -36,9 +36,7 @@ class SetVisibility_Test extends CacheTestCase
         // yield 'cached directory, set private' => ['cached-directory', Visibility::PRIVATE, new DirectoryAttributes('fully-cached-file', visibility: Visibility::PRIVATE)];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_set(): void
     {
         $path = 'deleted-cached-file';

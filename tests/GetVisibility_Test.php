@@ -6,13 +6,13 @@ use League\Flysystem\FileAttributes;
 use League\Flysystem\StorageAttributes;
 use League\Flysystem\UnableToRetrieveMetadata;
 use League\Flysystem\Visibility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class GetVisibility_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function get_visibility(string $path, StorageAttributes $expectedResult): void
     {
         $actualResult = $this->cacheAdapter->visibility($path);
@@ -31,9 +31,7 @@ class GetVisibility_Test extends CacheTestCase
         yield 'file is not cached but exists in the filesystem' => ['non-cached-file', new FileAttributes('non-cached-file', visibility: Visibility::PUBLIC)];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function file_is_cached_after_checking_filesystem(): void
     {
         $path = 'non-cached-file';
@@ -44,10 +42,8 @@ class GetVisibility_Test extends CacheTestCase
         ]);
     }
 
-    /**
-     * @test
-     * @dataProvider errorDataProvider
-     */
+    #[Test]
+    #[DataProvider('errorDataProvider')]
     public function error(string $path): void
     {
         $this->expectException(UnableToRetrieveMetadata::class);
@@ -66,9 +62,7 @@ class GetVisibility_Test extends CacheTestCase
         yield 'Path is directory (non-cached)' => ['non-cached-directory'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_get(): void
     {
         $path = 'partially-cached-deleted-file';

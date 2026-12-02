@@ -3,13 +3,13 @@
 namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\UnableToRetrieveMetadata;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class GetLastModified_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function get_lastModified(string $path): void
     {
         $actualResult = $this->cacheAdapter->lastModified($path);
@@ -26,10 +26,8 @@ class GetLastModified_Test extends CacheTestCase
         yield 'partially cached file was updated' => ['partially-cached-file'];
     }
 
-    /**
-     * @test
-     * @dataProvider errorDataProvider
-     */
+    #[Test]
+    #[DataProvider('errorDataProvider')]
     public function error(string $path): void
     {
         $this->expectException(UnableToRetrieveMetadata::class);
@@ -48,9 +46,7 @@ class GetLastModified_Test extends CacheTestCase
         yield 'Path is directory (non-cached)' => ['non-cached-directory'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_get(): void
     {
         $path = 'partially-cached-deleted-file';

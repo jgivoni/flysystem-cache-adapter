@@ -3,13 +3,13 @@
 namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\UnableToRetrieveMetadata;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class GetFileSize_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function get_fileSize(string $path, int $expectedFileSize): void
     {
         $actualResult = $this->cacheAdapter->fileSize($path);
@@ -29,10 +29,8 @@ class GetFileSize_Test extends CacheTestCase
         yield 'overwritten file still returns old file size' => ['overwritten-file', 20];
     }
 
-    /**
-     * @test
-     * @dataProvider errorDataProvider
-     */
+    #[Test]
+    #[DataProvider('errorDataProvider')]
     public function error(string $path): void
     {
         $this->expectException(UnableToRetrieveMetadata::class);
@@ -51,9 +49,7 @@ class GetFileSize_Test extends CacheTestCase
         yield 'Path is directory (non-cached)' => ['non-cached-directory'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_get(): void
     {
         $path = 'partially-cached-deleted-file';

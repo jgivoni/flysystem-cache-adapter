@@ -6,13 +6,13 @@ use League\Flysystem\Config;
 use League\Flysystem\FileAttributes;
 use League\Flysystem\UnableToMoveFile;
 use League\Flysystem\Visibility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class Move_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function move_ok(string $source, FileAttributes $expectedDestinationCacheItem): void
     {
         $destination = 'destination';
@@ -35,9 +35,7 @@ class Move_Test extends CacheTestCase
         yield 'cache item is created' => ['non-cached-file', new FileAttributes('destination')];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_move(): void
     {
         $path = 'deleted-cached-file';

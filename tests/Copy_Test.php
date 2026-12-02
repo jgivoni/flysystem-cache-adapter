@@ -7,13 +7,13 @@ use League\Flysystem\FileAttributes;
 use League\Flysystem\UnableToCopyFile;
 use League\Flysystem\UnableToReadFile;
 use League\Flysystem\Visibility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class Copy_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function copy_ok(string $source, FileAttributes|null $expectedSourceCacheItem, FileAttributes $expectedDestinationCacheItem): void
     {
         $destination = 'destination';
@@ -36,9 +36,7 @@ class Copy_Test extends CacheTestCase
         yield 'cache item is created' => ['non-cached-file', \null, new FileAttributes('destination')];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_copy(): void
     {
         $path = 'deleted-cached-file';

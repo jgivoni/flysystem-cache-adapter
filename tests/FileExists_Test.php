@@ -3,13 +3,13 @@
 namespace tests\jgivoni\Flysystem\Cache;
 
 use League\Flysystem\FileAttributes;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class FileExists_Test extends CacheTestCase
 {
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function file_exists_ok(string $path, bool $expectedResult): void
     {
         $actualResult = $this->cacheAdapter->fileExists($path);
@@ -30,9 +30,7 @@ class FileExists_Test extends CacheTestCase
         yield 'directory is not a file' => ['cached-directory', false];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function file_is_cached_after_checking_filesystem(): void
     {
         $path = 'non-cached-file';

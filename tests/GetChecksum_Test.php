@@ -10,6 +10,8 @@ use League\Flysystem\UnableToProvideChecksum;
 use League\Flysystem\UnableToRetrieveMetadata;
 use Mockery;
 use Mockery\MockInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class GetChecksum_Test extends CacheTestCase
 {
@@ -23,10 +25,8 @@ class GetChecksum_Test extends CacheTestCase
         ]);
     }
 
-    /**
-     * @test
-     * @dataProvider dataProvider
-     */
+    #[Test]
+    #[DataProvider('dataProvider')]
     public function get_checksum(string $path, string $expectedChecksum): void
     {
         $actualResult = $this->cacheAdapter->checksum($path, new Config);
@@ -45,10 +45,8 @@ class GetChecksum_Test extends CacheTestCase
         yield 'file is not cached' => ['non-cached-file', md5('0123456789')];
     }
 
-    /**
-     * @test
-     * @dataProvider aws_dataProvider
-     */
+    #[Test]
+    #[DataProvider('aws_dataProvider')]
     public function with_mock_aws_adapter(string $path, string $expectedChecksum): void
     {
         $awsAdapter = $this->createMock(AwsS3V3Adapter::class);
@@ -72,10 +70,8 @@ class GetChecksum_Test extends CacheTestCase
         yield 'file is not cached' => ['non-cached-file', 'my-aws-etag'];
     }
 
-    /**
-     * @test
-     * @dataProvider errorDataProvider
-     */
+    #[Test]
+    #[DataProvider('errorDataProvider')]
     public function error(string $path): void
     {
         $this->expectException(UnableToProvideChecksum::class);
@@ -94,9 +90,7 @@ class GetChecksum_Test extends CacheTestCase
         yield 'Path is directory (non-cached)' => ['non-cached-directory'];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cache_is_purged_after_unsuccessful_get(): void
     {
         $path = 'partially-cached-deleted-file';
