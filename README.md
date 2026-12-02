@@ -5,6 +5,7 @@
 ## Changelog highlights
 - **3.5**
   - [Support for PHP 8.6](https://github.com/jgivoni/flysystem-cache-adapter/issues/31)
+  - Dropped support for PHP 8.1. Use version 3.4 on PHP 8.1.
 - **3.4**
   - [Support for PHP 8.5](https://github.com/jgivoni/flysystem-cache-adapter/issues/29)
 - **3.3**
