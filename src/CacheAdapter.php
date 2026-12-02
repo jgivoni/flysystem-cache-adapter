@@ -331,8 +331,11 @@ class CacheAdapter implements FilesystemAdapter, ChecksumProvider
 
         $metadataKey = isset($algo) ? 'checksum_' . $algo : 'checksum';
 
-        $attributeAccessor = function (StorageAttributes $storageAttributes) use ($metadataKey): ?string {
-            if (\is_a($this->adapter, 'League\Flysystem\AwsS3V3\AwsS3V3Adapter')) {
+        // The AWS S3 adapter supports only the "etag" algorithm, which is also its default
+        $isEtagAlgo = !isset($algo) || $algo === 'etag';
+
+        $attributeAccessor = function (StorageAttributes $storageAttributes) use ($metadataKey, $isEtagAlgo): ?string {
+            if ($isEtagAlgo && \is_a($this->adapter, 'League\Flysystem\AwsS3V3\AwsS3V3Adapter')) {
                 // Special optimization for AWS S3, but won't break if adapter not installed
                 $etag = $storageAttributes->extraMetadata()['ETag'] ?? \null;
                 if (is_string($etag)) {
